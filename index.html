@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KDC Global Social Studio</title>
+<style>
+body{font-family:Arial,sans-serif;background:#101827;color:white;margin:0;padding:18px}
+.container{max-width:700px;margin:auto}
+h1{color:#f5bd45}
+.card{background:#1d293b;padding:18px;border-radius:12px;margin:15px 0}
+input,select,textarea{width:100%;box-sizing:border-box;padding:12px;margin:9px 0;border-radius:7px;border:1px solid #64748b;font-size:16px}
+button{background:#e9ad35;color:#171717;padding:13px;border:0;border-radius:7px;font-weight:bold;width:100%;margin-top:10px}
+textarea{min-height:130px}
+.small{color:#b8c3d3;font-size:13px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>KDC GLOBAL SOCIAL STUDIO</h1>
+<p class="small">Your football content and social media workspace.</p>
+
+<div class="card">
+<h3>⚽ Football Content Generator</h3>
+
+<label>Football topic or headline</label>
+<input id="topic" placeholder="Example: Ronaldo breaks another record">
+
+<label>Content type</label>
+<select id="type">
+<option>Facebook Football News</option>
+<option>Viral Facebook Post</option>
+<option>YouTube Script</option>
+<option>Short Video Storyboard</option>
+</select>
+
+<label>Target audience</label>
+<select id="audience">
+<option>Worldwide</option>
+<option>United States</option>
+<option>United Kingdom</option>
+<option>Africa</option>
+</select>
+
+<button onclick="generate()">GENERATE CONTENT</button>
+</div>
+
+<div class="card">
+<h3>📝 Your Generated Content</h3>
+<textarea id="output" placeholder="Your content will appear here..."></textarea>
+<button onclick="copyText()">COPY CONTENT</button>
+</div>
+
+<div class="card">
+<h3>📢 Posting Hashtags</h3>
+<p id="hashtags">#Football #FootballNews #KDCGLOBAL</p>
+</div>
+
+<div class="card">
+<h3>📅 Content Planning</h3>
+<p>Plan your football posts consistently.</p>
+<input type="date" id="postdate">
+<input type="time" id="posttime">
+<button onclick="savePlan()">SAVE POST PLAN</button>
+<p id="plan"></p>
+</div>
+
+<p class="small">KDC Global Marketing and Advertising © 2026</p>
+</div>
+
+<script>
+function generate(){
+let topic=document.getElementById("topic").value.trim();
+let type=document.getElementById("type").value;
+let audience=document.getElementById("audience").value;
+
+if(!topic){alert("Please enter a football topic.");return;}
+
+let text="🔥 "+topic.toUpperCase()+"\n\n";
+if(type==="Facebook Football News"){
+text+="Football fans around "+audience+" are watching this story closely.\n\n"+topic+". This development has sparked conversations among supporters and football followers.\n\nWhat is your reaction? Share your opinion below!\n\nFollow KDC Global for more football updates.";
+}
+else if(type==="Viral Facebook Post"){
+text+="Football never stops giving us something to talk about!\n\n"+topic+".\n\nDo you agree or disagree? Tell us why in the comments!\n\nLike, share and follow for more football discussions.";
+}
+else if(type==="YouTube Script"){
+text+="[HOOK - FIRST 3 SECONDS]\n"+topic+"!\n\n[MAIN STORY]\nLet's look at what happened and why football fans are talking about it.\n\n[ENDING]\nWhat do you think? Subscribe for more football updates.";
+}
+else{
+text+="[SCENE 1 - HOOK]\n"+topic+"\n\n[SCENE 2 - MAIN STORY]\nShow relevant football footage or licensed images.\n\n[SCENE 3 - ENGAGEMENT]\nAsk viewers: What is your opinion?\n\n[FORMAT] Vertical 9:16 video.";
+}
+document.getElementById("output").value=text;
+document.getElementById("hashtags").innerText="#Football #FootballNews #Soccer #Ronaldo #Messi #KDCGLOBAL";
+}
+function copyText(){
+let output=document.getElementById("output");
+if(!output.value){alert("Generate content first.");return;}
+output.select();
+if(navigator.clipboard){
+navigator.clipboard.writeText(output.value).then(()=>alert("Copied!"));
+}else{
+document.execCommand("copy");
+alert("Copied!");
+}
+}
+function savePlan(){
+let d=document.getElementById("postdate").value;
+let t=document.getElementById("posttime").value;
+if(!d||!t){alert("Choose a date and time.");return;}
+document.getElementById("plan").innerText="Planned posting: "+d+" at "+t;
+}
+</script>
+</body>
+</html>
