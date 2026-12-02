@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,23 +6,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KDC Global Social Studio</title>
 <style>
+*{box-sizing:border-box}
 body{font-family:Arial,sans-serif;background:#101827;color:white;margin:0;padding:18px}
-.container{max-width:700px;margin:auto}
+.container{max-width:760px;margin:auto}
 h1{color:#f5bd45}
 .card{background:#1d293b;padding:18px;border-radius:12px;margin:15px 0}
-input,select,textarea{width:100%;box-sizing:border-box;padding:12px;margin:9px 0;border-radius:7px;border:1px solid #64748b;font-size:16px}
+input,select,textarea{width:100%;padding:12px;margin:9px 0;border-radius:7px;border:1px solid #64748b;font-size:16px}
 button{background:#e9ad35;color:#171717;padding:13px;border:0;border-radius:7px;font-weight:bold;width:100%;margin-top:10px}
-textarea{min-height:130px}
+button:disabled{opacity:.6}
+textarea{min-height:180px;background:#f8fafc;color:#172033}
 .small{color:#b8c3d3;font-size:13px}
+.status{padding:10px;border-radius:7px;background:#26364d;margin-top:10px;font-size:14px}
 </style>
 </head>
 <body>
 <div class="container">
 <h1>KDC GLOBAL SOCIAL STUDIO</h1>
-<p class="small">Your football content and social media workspace.</p>
+<p class="small">Your AI-powered football content and social media workspace.</p>
 
 <div class="card">
-<h3>⚽ Football Content Generator</h3>
+<h3>⚽ AI Football Content Generator</h3>
 
 <label>Football topic or headline</label>
 <input id="topic" placeholder="Example: Ronaldo breaks another record">
@@ -42,18 +46,20 @@ textarea{min-height:130px}
 <option>Africa</option>
 </select>
 
-<button onclick="generate()">GENERATE CONTENT</button>
+<button id="generateBtn" onclick="generate()">GENERATE WITH AI</button>
+<div id="status" class="status">Ready to create your content.</div>
 </div>
 
 <div class="card">
 <h3>📝 Your Generated Content</h3>
-<textarea id="output" placeholder="Your content will appear here..."></textarea>
+<textarea id="output" placeholder="Your AI-generated content will appear here..."></textarea>
 <button onclick="copyText()">COPY CONTENT</button>
 </div>
 
 <div class="card">
 <h3>📢 Posting Hashtags</h3>
 <p id="hashtags">#Football #FootballNews #KDCGLOBAL</p>
+<button onclick="copyHashtags()">COPY HASHTAGS</button>
 </div>
 
 <div class="card">
@@ -69,45 +75,89 @@ textarea{min-height:130px}
 </div>
 
 <script>
-function generate(){
-let topic=document.getElementById("topic").value.trim();
-let type=document.getElementById("type").value;
-let audience=document.getElementById("audience").value;
+const API_URL = "https://kdc-social-studio-api.richardayase07.workers.dev/api/chat";
 
-if(!topic){alert("Please enter a football topic.");return;}
+async function generate(){
+  const topic=document.getElementById("topic").value.trim();
+  const type=document.getElementById("type").value;
+  const audience=document.getElementById("audience").value;
+  const output=document.getElementById("output");
+  const status=document.getElementById("status");
+  const button=document.getElementById("generateBtn");
 
-let text="🔥 "+topic.toUpperCase()+"\n\n";
-if(type==="Facebook Football News"){
-text+="Football fans around "+audience+" are watching this story closely.\n\n"+topic+". This development has sparked conversations among supporters and football followers.\n\nWhat is your reaction? Share your opinion below!\n\nFollow KDC Global for more football updates.";
+  if(!topic){
+    alert("Please enter a football topic.");
+    return;
+  }
+
+  button.disabled=true;
+  button.innerText="GENERATING...";
+  output.value="Your AI content is being prepared. Please wait...";
+  status.innerText="Connecting to KDC AI engine...";
+
+  try{
+    const response=await fetch(API_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        topic:topic,
+        type:type,
+        audience:audience
+      })
+    });
+
+    const data=await response.json();
+
+    if(!response.ok || !data.success){
+      throw new Error(data.error || "AI generation failed.");
+    }
+
+    output.value=data.answer;
+    document.getElementById("hashtags").innerText=
+      "#Football #FootballNews #Soccer #KDCGLOBAL #FootballFans";
+
+    status.innerText="Success! Your AI content is ready.";
+  }catch(error){
+    output.value="Unable to generate content.\n\n"+error.message+
+      "\n\nPlease check your internet connection and try again.";
+    status.innerText="AI connection failed. Please try again.";
+  }finally{
+    button.disabled=false;
+    button.innerText="GENERATE WITH AI";
+  }
 }
-else if(type==="Viral Facebook Post"){
-text+="Football never stops giving us something to talk about!\n\n"+topic+".\n\nDo you agree or disagree? Tell us why in the comments!\n\nLike, share and follow for more football discussions.";
-}
-else if(type==="YouTube Script"){
-text+="[HOOK - FIRST 3 SECONDS]\n"+topic+"!\n\n[MAIN STORY]\nLet's look at what happened and why football fans are talking about it.\n\n[ENDING]\nWhat do you think? Subscribe for more football updates.";
-}
-else{
-text+="[SCENE 1 - HOOK]\n"+topic+"\n\n[SCENE 2 - MAIN STORY]\nShow relevant football footage or licensed images.\n\n[SCENE 3 - ENGAGEMENT]\nAsk viewers: What is your opinion?\n\n[FORMAT] Vertical 9:16 video.";
-}
-document.getElementById("output").value=text;
-document.getElementById("hashtags").innerText="#Football #FootballNews #Soccer #Ronaldo #Messi #KDCGLOBAL";
-}
+
 function copyText(){
-let output=document.getElementById("output");
-if(!output.value){alert("Generate content first.");return;}
-output.select();
-if(navigator.clipboard){
-navigator.clipboard.writeText(output.value).then(()=>alert("Copied!"));
-}else{
-document.execCommand("copy");
-alert("Copied!");
+  const output=document.getElementById("output");
+  if(!output.value){
+    alert("Generate content first.");
+    return;
+  }
+  navigator.clipboard.writeText(output.value)
+    .then(()=>alert("Content copied!"))
+    .catch(()=>{
+      output.select();
+      document.execCommand("copy");
+      alert("Content copied!");
+    });
 }
+
+function copyHashtags(){
+  const tags=document.getElementById("hashtags").innerText;
+  navigator.clipboard.writeText(tags)
+    .then(()=>alert("Hashtags copied!"))
+    .catch(()=>alert("Please select and copy the hashtags."));
 }
+
 function savePlan(){
-let d=document.getElementById("postdate").value;
-let t=document.getElementById("posttime").value;
-if(!d||!t){alert("Choose a date and time.");return;}
-document.getElementById("plan").innerText="Planned posting: "+d+" at "+t;
+  const d=document.getElementById("postdate").value;
+  const t=document.getElementById("posttime").value;
+  if(!d || !t){
+    alert("Choose a date and time.");
+    return;
+  }
+  document.getElementById("plan").innerText=
+    "Planned posting: "+d+" at "+t;
 }
 </script>
 </body>
