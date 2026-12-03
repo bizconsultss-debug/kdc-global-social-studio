@@ -18,6 +18,7 @@ textarea{min-height:180px;background:#f8fafc;color:#172033}
 .small{color:#b8c3d3;font-size:13px}
 .status{padding:10px;border-radius:7px;background:#26364d;margin-top:10px;font-size:14px}
 .note{color:#f5bd45;font-size:13px;line-height:1.5}
+.preview{width:100%;border-radius:9px;margin-top:14px;display:none}
 </style>
 </head>
 <body>
@@ -62,14 +63,29 @@ textarea{min-height:180px;background:#f8fafc;color:#172033}
 
 <div class="card">
 <h3>🎨 Picture Studio</h3>
-<p>Create detailed AI image and football poster prompts.</p>
-<p class="note">Choose AI Image Generation Prompt or Football Poster Design Prompt above. This currently creates the image instructions, not the finished picture. Actual image generation will be connected separately.</p>
+<p>Create original AI images and football posters.</p>
+
+<label>Describe the image you want</label>
+<textarea id="imagePrompt" style="min-height:100px"
+placeholder="Example: A dramatic football poster featuring a legendary football player celebrating under stadium lights, cinematic lighting, gold and black design, vertical social media poster."></textarea>
+
+<button id="imageBtn" onclick="generateImage()">GENERATE IMAGE</button>
+
+<div id="imageStatus" class="status">
+Ready to create your picture.
+</div>
+
+<img id="imagePreview" class="preview" alt="Your generated AI image">
+
+<button id="downloadBtn" onclick="downloadImage()" style="display:none">
+DOWNLOAD IMAGE
+</button>
 </div>
 
 <div class="card">
 <h3>🎬 Video Studio</h3>
 <p>Prepare short-form video scripts, scenes, hooks and production plans.</p>
-<p class="note">Choose Short Video Storyboard or Video Production Plan above. Actual video rendering will be connected separately.</p>
+<p class="note">Video scripts and storyboards are available. Actual video rendering still needs a video-generation service.</p>
 </div>
 
 <div class="card">
@@ -94,6 +110,7 @@ textarea{min-height:180px;background:#f8fafc;color:#172033}
 
 <script>
 const API_URL = "https://kdc-social-studio-api.richardayase07.workers.dev/api/chat";
+const IMAGE_URL = "https://kdc-social-studio-api.richardayase07.workers.dev/api/image";
 
 async function generate(){
   const topic=document.getElementById("topic").value.trim();
@@ -143,6 +160,66 @@ async function generate(){
     button.disabled=false;
     button.innerText="GENERATE WITH AI";
   }
+}
+
+async function generateImage(){
+  const prompt=document.getElementById("imagePrompt").value.trim();
+  const button=document.getElementById("imageBtn");
+  const status=document.getElementById("imageStatus");
+  const preview=document.getElementById("imagePreview");
+  const download=document.getElementById("downloadBtn");
+
+  if(!prompt){
+    alert("Please describe the image you want.");
+    return;
+  }
+
+  button.disabled=true;
+  button.innerText="CREATING IMAGE...";
+  status.innerText="Connecting to KDC image engine. Please wait...";
+  preview.style.display="none";
+  download.style.display="none";
+
+  try{
+    const response=await fetch(IMAGE_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({prompt:prompt})
+    });
+
+    const data=await response.json();
+
+    if(!response.ok || !data.success || !data.image){
+      throw new Error(data.error || "Image generation failed.");
+    }
+
+    preview.src=data.image;
+    preview.style.display="block";
+    download.style.display="block";
+    status.innerText="Success! Your AI image is ready.";
+
+  }catch(error){
+    status.innerText="Image generation failed: "+error.message;
+  }finally{
+    button.disabled=false;
+    button.innerText="GENERATE IMAGE";
+  }
+}
+
+function downloadImage(){
+  const image=document.getElementById("imagePreview");
+
+  if(!image.src){
+    alert("Generate an image first.");
+    return;
+  }
+
+  const link=document.createElement("a");
+  link.href=image.src;
+  link.download="KDC-AI-Image.jpg";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
 }
 
 function copyText(){
