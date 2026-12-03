@@ -17,25 +17,29 @@ button:disabled{opacity:.6}
 textarea{min-height:180px;background:#f8fafc;color:#172033}
 .small{color:#b8c3d3;font-size:13px}
 .status{padding:10px;border-radius:7px;background:#26364d;margin-top:10px;font-size:14px}
+.note{color:#f5bd45;font-size:13px;line-height:1.5}
 </style>
 </head>
 <body>
 <div class="container">
+
 <h1>KDC GLOBAL SOCIAL STUDIO</h1>
-<p class="small">Your AI-powered football content and social media workspace.</p>
+<p class="small">Your AI-powered football and social media creation workspace.</p>
 
 <div class="card">
-<h3>⚽ AI Football Content Generator</h3>
-
-<label>Football topic or headline</label>
+<h3>⚽ AI Content Studio</h3>
+<label>Enter your topic or idea</label>
 <input id="topic" placeholder="Example: Ronaldo breaks another record">
 
-<label>Content type</label>
+<label>What do you want AI to create?</label>
 <select id="type">
 <option>Facebook Football News</option>
 <option>Viral Facebook Post</option>
 <option>YouTube Script</option>
 <option>Short Video Storyboard</option>
+<option>AI Image Generation Prompt</option>
+<option>Football Poster Design Prompt</option>
+<option>Video Production Plan</option>
 </select>
 
 <label>Target audience</label>
@@ -57,15 +61,29 @@ textarea{min-height:180px;background:#f8fafc;color:#172033}
 </div>
 
 <div class="card">
+<h3>🎨 Picture Studio</h3>
+<p>Create detailed AI image and football poster prompts.</p>
+<p class="note">Choose AI Image Generation Prompt or Football Poster Design Prompt above. This currently creates the image instructions, not the finished picture. Actual image generation will be connected separately.</p>
+</div>
+
+<div class="card">
+<h3>🎬 Video Studio</h3>
+<p>Prepare short-form video scripts, scenes, hooks and production plans.</p>
+<p class="note">Choose Short Video Storyboard or Video Production Plan above. Actual video rendering will be connected separately.</p>
+</div>
+
+<div class="card">
 <h3>📢 Posting Hashtags</h3>
-<p id="hashtags">#Football #FootballNews #KDCGLOBAL</p>
+<p id="hashtags">#Football #FootballNews #Soccer #KDCGLOBAL #FootballFans</p>
 <button onclick="copyHashtags()">COPY HASHTAGS</button>
 </div>
 
 <div class="card">
 <h3>📅 Content Planning</h3>
 <p>Plan your football posts consistently.</p>
+<label>Posting date</label>
 <input type="date" id="postdate">
+<label>Posting time</label>
 <input type="time" id="posttime">
 <button onclick="savePlan()">SAVE POST PLAN</button>
 <p id="plan"></p>
@@ -86,7 +104,7 @@ async function generate(){
   const button=document.getElementById("generateBtn");
 
   if(!topic){
-    alert("Please enter a football topic.");
+    alert("Please enter a topic or idea.");
     return;
   }
 
