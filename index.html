@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,137 +6,101 @@
 <title>KDC Global Social Studio</title>
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#101827;color:white;margin:0;padding:18px}
-.container{max-width:760px;margin:auto}
-h1{color:#f5bd45}
+body{font-family:Arial,sans-serif;background:#101827;color:#fff;margin:0;padding:16px}
+.container{max-width:780px;margin:auto}
+h1{color:#f5bd45;font-size:26px}
 .card{background:#1d293b;padding:18px;border-radius:12px;margin:15px 0}
-input,select,textarea{width:100%;padding:12px;margin:9px 0;border-radius:7px;border:1px solid #64748b;font-size:16px}
+label{display:block;margin-top:12px;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border-radius:7px;border:1px solid #64748b;font-size:16px}
+textarea{min-height:130px;background:#f8fafc;color:#172033}
 button{background:#e9ad35;color:#171717;padding:13px;border:0;border-radius:7px;font-weight:bold;width:100%;margin-top:10px}
-button:disabled{opacity:.6}
-textarea{min-height:180px;background:#f8fafc;color:#172033}
-.small{color:#b8c3d3;font-size:13px}
-.status{padding:10px;border-radius:7px;background:#26364d;margin-top:10px;font-size:14px}
+button:disabled{opacity:.55}
+.small{color:#b8c3d3;font-size:13px;line-height:1.5}
 .note{color:#f5bd45;font-size:13px;line-height:1.5}
-.preview{width:100%;border-radius:9px;margin-top:14px;display:none}
-video{width:100%;border-radius:9px;margin-top:14px;background:#000}
+.status{padding:10px;border-radius:7px;background:#26364d;margin-top:10px;font-size:14px;white-space:pre-wrap}
+.preview{display:block;width:100%;max-width:360px;margin:12px auto;background:#080d16;border:1px solid #64748b;border-radius:10px}
+#generatedImage{display:none;width:100%;max-width:500px;margin:12px auto;border-radius:10px}
+a.download{display:none;text-align:center;background:#e9ad35;color:#171717;text-decoration:none;font-weight:bold;padding:13px;border-radius:7px;margin-top:10px}
 </style>
 </head>
 <body>
 <div class="container">
-
 <h1>KDC GLOBAL SOCIAL STUDIO</h1>
 <p class="small">Your AI-powered football and social media creation workspace.</p>
 
-<div class="card">
+<section class="card">
 <h3>⚽ AI Content Studio</h3>
-<label>Enter your topic or idea</label>
-<input id="topic" placeholder="Example: Ronaldo breaks another record">
-
-<label>What do you want AI to create?</label>
+<label for="topic">Enter your topic or idea</label>
+<input id="topic" placeholder="Example: Ronaldo inspires the next generation">
+<label for="type">What should KDC create?</label>
 <select id="type">
 <option>Facebook Football News</option>
 <option>Viral Facebook Post</option>
 <option>YouTube Script</option>
 <option>Short Video Storyboard</option>
-<option>AI Image Generation Prompt</option>
-<option>Football Poster Design Prompt</option>
-<option>Video Production Plan</option>
+<option>Facebook Caption</option>
+<option>Football Analysis</option>
 </select>
-
-<label>Target audience</label>
+<label for="audience">Target audience</label>
 <select id="audience">
-<option>Worldwide</option>
-<option>United States</option>
-<option>United Kingdom</option>
-<option>Africa</option>
+<option>Worldwide</option><option>United States</option><option>United Kingdom</option><option>Africa</option>
 </select>
-
 <button id="generateBtn" onclick="generate()">GENERATE WITH AI</button>
-<div id="status" class="status">Ready to create your content.</div>
-</div>
+<div id="status" class="status">Ready to create.</div>
+</section>
 
-<div class="card">
-<h3>📝 Your Generated Content</h3>
-<textarea id="output" placeholder="Your AI-generated content will appear here..."></textarea>
+<section class="card">
+<h3>📝 Generated Content</h3>
+<textarea id="output" placeholder="Your AI content will appear here..."></textarea>
 <button onclick="copyText()">COPY CONTENT</button>
-</div>
+</section>
 
-<div class="card">
+<section class="card">
 <h3>🎨 Picture Studio</h3>
-<p>Create original AI images and football posters.</p>
+<label for="imagePrompt">Describe the image you want</label>
+<textarea id="imagePrompt" placeholder="Example: A dramatic football stadium at night, bright floodlights, cinematic sports photography, no text"></textarea>
+<button id="imageBtn" onclick="createImage()">GENERATE IMAGE</button>
+<div id="imageStatus" class="status">Enter a description to create an image.</div>
+<img id="generatedImage" alt="Generated KDC artwork">
+<a id="imageDownload" class="download" download="kdc-football-art.png">DOWNLOAD IMAGE</a>
+<p class="small">Image generation uses your connected KDC image API. Availability depends on its service limits.</p>
+</section>
 
-<label>Describe the image you want</label>
-<textarea id="imagePrompt" style="min-height:100px"
-placeholder="Example: A dramatic football player celebrating under stadium lights, cinematic lighting, gold and black design."></textarea>
-
-<button id="imageBtn" onclick="generateImage()">GENERATE IMAGE</button>
-<div id="imageStatus" class="status">Ready to create your picture.</div>
-
-<img id="imagePreview" class="preview" alt="Your generated AI image">
-
-<button id="downloadBtn" onclick="downloadImage()" style="display:none">
-DOWNLOAD IMAGE
-</button>
-</div>
-
-<div class="card">
+<section class="card">
 <h3>🎬 KDC Video Studio</h3>
-<p>Create an animated football video from your script and generated picture.</p>
-
-<label>Video topic</label>
-<input id="videoTopic" placeholder="Example: The night Ronaldo shocked the world">
-
-<label>Video script or scenes</label>
-<textarea id="videoScript" style="min-height:130px"
-placeholder="Write your video scenes here. Put each scene on a new line. You can also paste a script generated by KDC Content Studio."></textarea>
-
-<label>Video duration</label>
-<select id="videoDuration">
-<option value="12">12 seconds</option>
-<option value="20">20 seconds</option>
-<option value="30">30 seconds</option>
-</select>
-
-<p class="note">KDC will create an animated vertical video using your text and, if available, your Picture Studio image. Export is WebM, not MP4. Voice narration is not included in this version.</p>
-
+<p class="small">Creates a simple animated vertical video using your text and optional generated image. This is not AI-generated live football footage or voice narration.</p>
+<label for="videoTopic">Video title / topic</label>
+<input id="videoTopic" placeholder="Ronaldo — The Legend Never Gives Up">
+<label for="videoScript">Video scenes or script (one scene per line)</label>
+<textarea id="videoScript" placeholder="He never stopped believing.&#10;Every setback made him stronger.&#10;A legend is built through hard work."></textarea>
+<label for="duration">Video duration</label>
+<select id="duration"><option value="12">12 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option></select>
 <button id="videoBtn" onclick="createVideo()">CREATE MY VIDEO</button>
+<div id="videoStatus" class="status">Your video preview will appear here after creation.</div>
+<video id="videoPreview" class="preview" controls playsinline></video>
+<a id="videoDownload" class="download" download="kdc-video.webm">DOWNLOAD VIDEO</a>
+</section>
 
-<div id="videoStatus" class="status">Ready to create your video.</div>
-
-<video id="videoPreview" controls playsinline style="display:none"></video>
-
-<button id="videoDownloadBtn" onclick="downloadVideo()" style="display:none">
-DOWNLOAD VIDEO
-</button>
-</div>
-
-<div class="card">
+<section class="card">
 <h3>📢 Posting Hashtags</h3>
 <p id="hashtags">#Football #FootballNews #Soccer #KDCGLOBAL #FootballFans</p>
 <button onclick="copyHashtags()">COPY HASHTAGS</button>
-</div>
+</section>
 
-<div class="card">
+<section class="card">
 <h3>📅 Content Planning</h3>
-<p>Plan your football posts consistently.</p>
-<label>Posting date</label>
-<input type="date" id="postdate">
-<label>Posting time</label>
-<input type="time" id="posttime">
+<label for="postdate">Posting date</label><input type="date" id="postdate">
+<label for="posttime">Posting time</label><input type="time" id="posttime">
 <button onclick="savePlan()">SAVE POST PLAN</button>
-<p id="plan"></p>
-</div>
-
-<canvas id="videoCanvas" width="720" height="1280" style="position:fixed;left:-10000px;top:0;width:720px;height:1280px"></canvas> 
-
+<p id="plan" class="small"></p>
+</section>
 <p class="small">KDC Global Marketing and Advertising © 2026</p>
 </div>
 
 <script>
-const API_URL = "https://kdc-social-studio-api.richardayase07.workers.dev/api/chat";
-const IMAGE_URL = "https://kdc-social-studio-api.richardayase07.workers.dev/api/image";
-
-let videoFileURL = "";
+const CHAT_API = "https://kdc-social-studio-api.richardayase07.workers.dev/api/chat";
+const IMAGE_API = "https://kdc-social-studio-api.richardayase07.workers.dev/api/image";
+let currentImageUrl = "";
 
 async function generate(){
   const topic=document.getElementById("topic").value.trim();
@@ -146,356 +109,160 @@ async function generate(){
   const output=document.getElementById("output");
   const status=document.getElementById("status");
   const button=document.getElementById("generateBtn");
-
-  if(!topic){
-    alert("Please enter a topic or idea.");
-    return;
-  }
-
-  button.disabled=true;
-  button.innerText="GENERATING...";
-  output.value="Your AI content is being prepared. Please wait...";
-  status.innerText="Connecting to KDC AI engine...";
-
+  if(!topic){alert("Please enter a topic or idea.");return;}
+  button.disabled=true; button.textContent="GENERATING...";
+  status.textContent="Connecting to KDC AI engine...";
+  output.value="Please wait...";
   try{
-    const response=await fetch(API_URL,{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({topic,type,audience})
-    });
-
+    const response=await fetch(CHAT_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({topic,type,audience})});
     const data=await response.json();
-
-    if(!response.ok || !data.success){
-      throw new Error(data.error || "AI generation failed.");
+    if(!response.ok || !data.success) throw new Error(data.error || "AI generation failed.");
+    output.value=data.answer || data.text || "The service returned no text.";
+    status.textContent="Success! Your content is ready.";
+    document.getElementById("hashtags").textContent="#Football #FootballNews #Soccer #KDCGLOBAL #FootballFans";
+    if(type==="Short Video Storyboard" && !document.getElementById("videoScript").value.trim()){
+      document.getElementById("videoScript").value=output.value;
+      document.getElementById("videoTopic").value=topic;
     }
-
-    output.value=data.answer;
-    document.getElementById("hashtags").innerText=
-      "#Football #FootballNews #Soccer #KDCGLOBAL #FootballFans";
-    status.innerText="Success! Your AI content is ready.";
-  }catch(error){
-    output.value="Unable to generate content.\n\n"+error.message;
-    status.innerText="AI connection failed. Please try again.";
-  }finally{
-    button.disabled=false;
-    button.innerText="GENERATE WITH AI";
-  }
+  }catch(e){output.value="Unable to generate content.\n"+e.message;status.textContent="AI connection failed.";}
+  finally{button.disabled=false;button.textContent="GENERATE WITH AI";}
 }
 
-async function generateImage(){
+async function createImage(){
   const prompt=document.getElementById("imagePrompt").value.trim();
   const button=document.getElementById("imageBtn");
   const status=document.getElementById("imageStatus");
-  const preview=document.getElementById("imagePreview");
-  const download=document.getElementById("downloadBtn");
-
-  if(!prompt){
-    alert("Please describe the image you want.");
-    return;
-  }
-
-  button.disabled=true;
-  button.innerText="CREATING IMAGE...";
-  status.innerText="Connecting to KDC image engine. Please wait...";
-  preview.style.display="none";
-  download.style.display="none";
-
+  if(!prompt){alert("Describe the image first.");return;}
+  button.disabled=true;button.textContent="CREATING IMAGE...";
+  status.textContent="Connecting to KDC image engine...";
   try{
-    const response=await fetch(IMAGE_URL,{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({prompt})
-    });
-
+    const response=await fetch(IMAGE_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt})});
     const data=await response.json();
-
-    if(!response.ok || !data.success || !data.image){
-      throw new Error(data.error || "Image generation failed.");
+    if(!response.ok || data.success===false) throw new Error(data.error || "Image generation failed.");
+    let imageData=data.image || data.imageUrl || data.url || data.data || data.result;
+    if(imageData && typeof imageData==="object") imageData=imageData.url || imageData.image || imageData.b64_json;
+    if(typeof imageData==="string" && !imageData.startsWith("http") && !imageData.startsWith("data:")){
+      imageData="data:image/png;base64,"+imageData;
     }
-
-    preview.src=data.image;
-    preview.style.display="block";
-    download.style.display="block";
-    status.innerText="Success! Your AI image is ready.";
-  }catch(error){
-    status.innerText="Image generation failed: "+error.message;
-  }finally{
-    button.disabled=false;
-    button.innerText="GENERATE IMAGE";
-  }
+    if(!imageData) throw new Error("The image API response did not include a recognized image field.");
+    currentImageUrl=imageData;
+    const img=document.getElementById("generatedImage");
+    img.src=imageData;img.style.display="block";
+    const link=document.getElementById("imageDownload");
+    link.href=imageData;link.style.display="block";
+    status.textContent="Image created. You can also use it as the video background.";
+  }catch(e){status.textContent="Image error: "+e.message;}
+  finally{button.disabled=false;button.textContent="GENERATE IMAGE";}
 }
 
-function downloadImage(){
-  const image=document.getElementById("imagePreview");
-  if(!image.src){
-    alert("Generate an image first.");
-    return;
+function wrapLines(ctx,text,maxWidth){
+  const words=text.split(/\s+/);const lines=[];let line="";
+  for(const word of words){
+    const test=line?line+" "+word:word;
+    if(ctx.measureText(test).width>maxWidth && line){lines.push(line);line=word;}
+    else line=test;
   }
-
-  const link=document.createElement("a");
-  link.href=image.src;
-  link.download="KDC-AI-Image.jpg";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
+  if(line)lines.push(line);
+  return lines;
 }
-
+function drawFrame(ctx,w,h,title,scenes,index,progress,image){
+  const sceneIndex=Math.min(scenes.length-1,Math.floor(progress*scenes.length));
+  const local=(progress*scenes.length)-sceneIndex;
+  const scene=scenes[sceneIndex] || title;
+  ctx.clearRect(0,0,w,h);
+  if(image && image.complete && image.naturalWidth){
+    const scale=Math.max(w/image.width,h/image.height)*(1+0.10*progress);
+    const iw=image.width*scale,ih=image.height*scale;
+    ctx.drawImage(image,(w-iw)/2,(h-ih)/2,iw,ih);
+    ctx.fillStyle="rgba(3,8,20,.62)";ctx.fillRect(0,0,w,h);
+  }else{
+    const g=ctx.createLinearGradient(0,0,w,h);
+    g.addColorStop(0,"#12294a");g.addColorStop(.55,"#1d293b");g.addColorStop(1,"#8a4c12");
+    ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+    ctx.globalAlpha=.12;ctx.fillStyle="#fff";
+    for(let i=0;i<9;i++){ctx.beginPath();ctx.arc((i*113+progress*150)%w,(i*197)%h,45+i*5,0,Math.PI*2);ctx.fill();}
+    ctx.globalAlpha=1;
+  }
+  ctx.fillStyle="#f5bd45";ctx.font="bold 30px Arial";ctx.textAlign="center";
+  ctx.fillText("KDC GLOBAL",w/2,100);
+  ctx.fillStyle="#fff";ctx.font="bold 54px Arial";
+  const titleLines=wrapLines(ctx,title, w-100).slice(0,3);
+  let y=h*.34;
+  titleLines.forEach(line=>{ctx.fillText(line,w/2,y);y+=66;});
+  ctx.fillStyle="#fff";ctx.font="bold 42px Arial";
+  const lines=wrapLines(ctx,scene,w-110).slice(0,5);
+  y=h*.57;
+  lines.forEach(line=>{ctx.fillText(line,w/2,y);y+=58;});
+  ctx.fillStyle="#f5bd45";ctx.fillRect(70,h-170,(w-140)*Math.max(.02,progress),8);
+  ctx.fillStyle="#fff";ctx.font="24px Arial";ctx.fillText("FOLLOW FOR MORE",w/2,h-95);
+  ctx.font="20px Arial";ctx.fillText("KDC GLOBAL SOCIAL STUDIO",w/2,h-55);
+}
 async function createVideo(){
-  const topic=document.getElementById("videoTopic").value.trim();
-  const script=document.getElementById("videoScript").value.trim();
-  const duration=Number(document.getElementById("videoDuration").value);
+  const title=document.getElementById("videoTopic").value.trim() || "KDC Football Story";
+  let raw=document.getElementById("videoScript").value.trim();
+  if(!raw) raw="Big moments are built through hard work.\nBelieve in your journey.\nNever stop giving your best.";
+  const scenes=raw.split(/\n+/).map(s=>s.trim()).filter(Boolean);
+  const seconds=Number(document.getElementById("duration").value);
   const button=document.getElementById("videoBtn");
   const status=document.getElementById("videoStatus");
-  const canvas=document.getElementById("videoCanvas");
+  const preview=document.getElementById("videoPreview");
+  const download=document.getElementById("videoDownload");
+  const canvas=document.createElement("canvas");canvas.width=720;canvas.height=1280;
   const ctx=canvas.getContext("2d");
-  const image=document.getElementById("imagePreview");
-
-  if(!topic && !script){
-    alert("Enter a video topic or script first.");
+  if(!ctx || !canvas.captureStream || !window.MediaRecorder){
+    status.textContent="Your browser does not support video recording. Please try the latest Chrome browser.";
     return;
   }
-
-  if(!window.MediaRecorder || !canvas.captureStream){
-    status.innerText="Video recording is not supported by this browser. Try an updated Chrome browser.";
-    return;
+  button.disabled=true;button.textContent="CREATING VIDEO...";
+  download.style.display="none";status.textContent="Preparing your animated video...";
+  let bg=null;
+  if(currentImageUrl){
+    bg=new Image();bg.crossOrigin="anonymous";
+    try{await new Promise((resolve,reject)=>{bg.onload=resolve;bg.onerror=reject;bg.src=currentImageUrl;});}
+    catch(e){bg=null;}
   }
-
-  const scenes=script
-    ? script.split(/\n+|(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean)
-    : [
-        "THIS IS THE MOMENT!",
-        topic,
-        "A moment football fans will remember.",
-        "What do you think? Share your opinion!"
-      ];
-
-  button.disabled=true;
-  button.innerText="CREATING VIDEO...";
-  status.innerText="Preparing your animated video...";
-
-  let backgroundImage=null;
-
-  if(image.complete && image.naturalWidth>0 && image.style.display!=="none"){
-    backgroundImage=image;
-  }
-
-  const mimeTypes=[
-    "video/webm;codecs=vp9",
-    "video/webm;codecs=vp8",
-    "video/webm"
-  ];
-
-  const mimeType=mimeTypes.find(type=>MediaRecorder.isTypeSupported(type));
-
-  if(!mimeType){
-    status.innerText="This browser does not support WebM video export.";
-    button.disabled=false;
-    button.innerText="CREATE MY VIDEO";
-    return;
-  }
-
-  try{
-    const stream=canvas.captureStream(24);
-    const chunks=[];
-    const recorder=new MediaRecorder(stream,{mimeType});
-    const sceneDuration=duration/scenes.length;
-    const startTime=performance.now();
-
-    let animationFrame;
-    let active=true;
-
-    function drawFrame(now){
-      if(!active)return;
-
-      const elapsed=(now-startTime)/1000;
-      const sceneIndex=Math.min(
-        scenes.length-1,
-        Math.floor(elapsed/sceneDuration)
-      );
-
-      const scene=scenes[sceneIndex];
-      const progress=(elapsed%sceneDuration)/sceneDuration;
-
-      ctx.clearRect(0,0,canvas.width,canvas.height);
-
-      if(backgroundImage){
-        const scale=Math.max(
-          canvas.width/backgroundImage.naturalWidth,
-          canvas.height/backgroundImage.naturalHeight
-        );
-        const width=backgroundImage.naturalWidth*scale;
-        const height=backgroundImage.naturalHeight*scale;
-        const zoom=1+progress*0.08;
-
-        ctx.save();
-        ctx.translate(canvas.width/2,canvas.height/2);
-        ctx.scale(zoom,zoom);
-        ctx.drawImage(
-          backgroundImage,
-          -width/2,
-          -height/2,
-          width,
-          height
-        );
-        ctx.restore();
-      }else{
-        const gradient=ctx.createLinearGradient(0,0,canvas.width,canvas.height);
-        gradient.addColorStop(0,"#111827");
-        gradient.addColorStop(1,"#263b5c");
-        ctx.fillStyle=gradient;
-        ctx.fillRect(0,0,canvas.width,canvas.height);
-      }
-
-      ctx.fillStyle="rgba(0,0,0,0.58)";
-      ctx.fillRect(0,0,canvas.width,canvas.height);
-
-      ctx.fillStyle="#f5bd45";
-      ctx.font="bold 30px Arial";
-      ctx.textAlign="center";
-      ctx.fillText("KDC GLOBAL FOOTBALL",360,150);
-
-      ctx.fillStyle="#ffffff";
-      ctx.font="bold 54px Arial";
-
-      const words=scene.split(/\s+/);
-      const lines=[];
-      let line="";
-
-      for(const word of words){
-        const test=line ? line+" "+word : word;
-        if(ctx.measureText(test).width>600 && line){
-          lines.push(line);
-          line=word;
-        }else{
-          line=test;
-        }
-      }
-      if(line)lines.push(line);
-
-      const lineHeight=70;
-      const totalHeight=lines.length*lineHeight;
-      let y=640-totalHeight/2;
-
-      lines.forEach(text=>{
-        ctx.fillText(text,360,y);
-        y+=lineHeight;
-      });
-
-      ctx.fillStyle="#f5bd45";
-      ctx.font="bold 27px Arial";
-      ctx.fillText(
-        "FOLLOW • COMMENT • SHARE",
-        360,
-        1120
-      );
-
-      ctx.fillStyle="#ffffff";
-      ctx.font="22px Arial";
-      ctx.fillText(
-        "Scene "+(sceneIndex+1)+" of "+scenes.length,
-        360,
-        1190
-      );
-
-      animationFrame=requestAnimationFrame(drawFrame);
-    }
-
-    const finished=new Promise((resolve,reject)=>{
-      recorder.ondataavailable=event=>{
-        if(event.data && event.data.size>0){
-          chunks.push(event.data);
-        }
-      };
-      recorder.onerror=()=>reject(new Error("Video recording failed."));
-      recorder.onstop=resolve;
-    });
-
-    recorder.start(500);
-    animationFrame=requestAnimationFrame(drawFrame);
-
-    status.innerText="Recording your video scenes. Please wait...";
-
-    await new Promise(resolve=>setTimeout(resolve,duration*1000));
-
-    active=false;
-    cancelAnimationFrame(animationFrame);
-    recorder.stop();
-    await finished;
-
+  const stream=canvas.captureStream(30);
+  let options={};
+  if(MediaRecorder.isTypeSupported("video/webm;codecs=vp9")) options.mimeType="video/webm;codecs=vp9";
+  else if(MediaRecorder.isTypeSupported("video/webm;codecs=vp8")) options.mimeType="video/webm;codecs=vp8";
+  const chunks=[];
+  let recorder;
+  try{recorder=new MediaRecorder(stream,options);}
+  catch(e){button.disabled=false;button.textContent="CREATE MY VIDEO";status.textContent="Could not start video recorder: "+e.message;return;}
+  recorder.ondataavailable=e=>{if(e.data && e.data.size)chunks.push(e.data);};
+  recorder.onerror=e=>{status.textContent="Video recording error. Please try again.";};
+  recorder.onstop=()=>{
+    const blob=new Blob(chunks,{type:"video/webm"});
+    const url=URL.createObjectURL(blob);
+    preview.src=url;preview.style.display="block";
+    download.href=url;download.style.display="block";
+    status.textContent="Video created. Press play to preview or download it.";
+    button.disabled=false;button.textContent="CREATE MY VIDEO";
     stream.getTracks().forEach(track=>track.stop());
-
-    const blob=new Blob(chunks,{type:mimeType});
-
-    if(!blob.size){
-      throw new Error("The browser produced an empty video.");
-    }
-
-    if(videoFileURL){
-      URL.revokeObjectURL(videoFileURL);
-    }
-
-    videoFileURL=URL.createObjectURL(blob);
-
-    const preview=document.getElementById("videoPreview");
-    preview.src=videoFileURL;
-    preview.style.display="block";
-    document.getElementById("videoDownloadBtn").style.display="block";
-
-    status.innerText="Success! Your video is ready. Review it and download it.";
-  }catch(error){
-    status.innerText="Video creation failed: "+error.message;
-  }finally{
-    button.disabled=false;
-    button.innerText="CREATE MY VIDEO";
+  };
+  let start=performance.now();
+  recorder.start();
+  function frame(now){
+    const progress=Math.min(1,(now-start)/(seconds*1000));
+    drawFrame(ctx,720,1280,title,scenes,0,progress,bg);
+    if(progress<1 && recorder.state==="recording") requestAnimationFrame(frame);
+    else if(recorder.state==="recording") recorder.stop();
   }
+  requestAnimationFrame(frame);
 }
-
-function downloadVideo(){
-  if(!videoFileURL){
-    alert("Create a video first.");
-    return;
-  }
-
-  const link=document.createElement("a");
-  link.href=videoFileURL;
-  link.download="KDC-Football-Video.webm";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-}
-
 function copyText(){
-  const output=document.getElementById("output");
-  if(!output.value){
-    alert("Generate content first.");
-    return;
-  }
-  navigator.clipboard.writeText(output.value)
-    .then(()=>alert("Content copied!"))
-    .catch(()=>{
-      output.select();
-      document.execCommand("copy");
-      alert("Content copied!");
-    });
+  const value=document.getElementById("output").value;
+  if(!value){alert("Generate content first.");return;}
+  navigator.clipboard.writeText(value).then(()=>alert("Content copied!")).catch(()=>{const el=document.getElementById("output");el.select();document.execCommand("copy");alert("Content copied!");});
 }
-
 function copyHashtags(){
-  const tags=document.getElementById("hashtags").innerText;
-  navigator.clipboard.writeText(tags)
-    .then(()=>alert("Hashtags copied!"))
-    .catch(()=>alert("Please select and copy the hashtags."));
+  const value=document.getElementById("hashtags").textContent;
+  navigator.clipboard.writeText(value).then(()=>alert("Hashtags copied!")).catch(()=>alert("Please select and copy the hashtags."));
 }
-
 function savePlan(){
-  const d=document.getElementById("postdate").value;
-  const t=document.getElementById("posttime").value;
-  if(!d || !t){
-    alert("Choose a date and time.");
-    return;
-  }
-  document.getElementById("plan").innerText=
-    "Planned posting: "+d+" at "+t;
+  const d=document.getElementById("postdate").value,t=document.getElementById("posttime").value;
+  if(!d||!t){alert("Choose a date and time.");return;}
+  document.getElementById("plan").textContent="Planned posting: "+d+" at "+t;
 }
 </script>
 </body>
